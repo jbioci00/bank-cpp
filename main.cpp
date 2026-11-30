@@ -1,77 +1,8 @@
 #include <iostream>
 #include <string>
-#include <vector>
 #include <stdexcept>
+#include "Bank.h"
 using namespace std;
-
-//klasa koja predstavlja bankovni racun
-class Account {
-private:
-    int id;
-    string owner;
-    double balance;
-
-public:
-    Account(int id, string owner, double balance = 0.0) //konstruktor koji prima id, ime vlasnika i pocetno stanje
-        : id(id), owner(owner), balance(balance) {}
-
-    int getId() const { return id; } //getter jer je metoda koja vraca vrijednost privatnog atributa id
-    string getOwner() const { return owner; } //getter jer je metoda koja vraca vrijednost privatnog atributa owner
-    double getBalance() const { return balance; } //getter jer je metoda koja vraca vrijednost privatnog atributa balance
-
-    void deposit(double amount) {
-        if (amount <= 0)
-            throw invalid_argument("Iznos mora biti pozitivan");
-        balance += amount;
-    }
-
-    void withdraw(double amount) {
-        if (amount <= 0)
-            throw invalid_argument("Iznos mora biti pozitivan");
-        if (amount > balance)
-            throw runtime_error("Nedovoljno sredstava");
-        balance -= amount;
-    }
-};
-
-// ---------- Banka ----------
-class Bank {
-private:
-    vector<Account> accounts;
-    int nextId = 1;
-
-public:
-    int createAccount(const string& owner, double initial = 0.0) {
-        if (initial < 0)
-            throw invalid_argument("Pocetno stanje ne smije biti negativno");
-        accounts.push_back(Account(nextId, owner, initial));
-        return nextId++;
-    }
-
-    Account& findAccount(int id) {
-        for (Account& acc : accounts)
-            if (acc.getId() == id)
-                return acc;
-        throw runtime_error("Racun ne postoji");
-    }
-
-    void transfer(int fromId, int toId, double amount) {
-        Account& from = findAccount(fromId);
-        Account& to = findAccount(toId);
-        from.withdraw(amount);
-        to.deposit(amount);
-    }
-
-    void printAll() const {
-        if (accounts.empty()) {
-            cout << "Nema racuna." << endl;
-            return;
-        }
-        for (const Account& acc : accounts)
-            cout << acc.getId() << " | " << acc.getOwner()
-                 << " | " << acc.getBalance() << endl;
-    }
-};
 
 //unos broja s provjerom ispravnosti
 double readNumber(const string& prompt) {

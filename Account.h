@@ -1,6 +1,5 @@
 #pragma once
-#include  "Bank.h"
-#include <stdexcept>
+#include <string>
 #include <iostream>
 
 class Account {
@@ -9,8 +8,7 @@ private:
     std::string owner;
     double balance;
 public:
-    Account(int id, std::string owner, double balance = 0.0)
-        : id(id), owner(owner), balance(balance) {}
+    Account(int id, std::string owner, double balance = 0.0);
 
     int getId() const;
     std::string getOwner() const;
