@@ -1,12 +1,12 @@
 # Bank (C++)
 
-Mala konzolna aplikacija za bankovne račune koju sam napravio da obnovim C++ i vježbam OOP.
+Mala konzolna aplikacija (banka) za vježbu OOP i C++.
 
 ## Što radi
 
-- otvara račune
+- otvaranje računa
 - uplata, isplata i prijenos između računa
-- ispis svih računa
+- ispis računa
 - hvata greške (krivi iznos, premalo novca, račun ne postoji)
 
 ## Datoteke
