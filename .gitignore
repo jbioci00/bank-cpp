@@ -1,0 +1,28 @@
+# Izvršne datoteke
+main
+main.exe
+*.exe
+*.out
+
+# Objektne datoteke i biblioteke
+*.o
+*.obj
+*.a
+*.lib
+
+# Debug datoteke
+*.pdb
+*.ilk
+
+# VS Code postavke
+.vscode/
+
+# Visual Studio
+.vs/
+x64/
+Debug/
+Release/
+
+# Sistemske datoteke
+.DS_Store
+Thumbs.db
